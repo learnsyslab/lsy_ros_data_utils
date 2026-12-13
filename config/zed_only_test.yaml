@@ -14,9 +14,9 @@ bags:
     storage_id: "mcap"
     storage_config_file: "mcap_config.yaml"
     uri_with_datetime: true
-    max_queue_bytes: 4294967296     # 1GiB MiB
+    max_queue_bytes: 1073741824  # 1 GiB recorder queue
     max_queue_size: 5000          # secondary cap
-    bag_cache_size: 4             # GB
+    bag_cache_size: 0  # GiB. 0: no rosbag2 cache, messages go straight to the MCAP writer (this recorder already queues them in its own writer thread). A non-zero cache is only flushed when full, so a crash would lose everything not yet written.
     overflow_policy: block  # or "block" drop_oldest
     warn_on_overflow: true
     overflow_warn_period_sec: 1.0

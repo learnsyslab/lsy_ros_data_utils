@@ -1,3 +1,5 @@
-mcap:
-  chunk_size: 104857600 # 100 MB chunks
-  compression: "none"  # Options: "none", "lz4", "zstd"
+# rosbag2_storage_mcap writer options (key names as rosbag2 expects them:
+# chunkSize, compression None|Lz4|Zstd, compressionLevel Fastest..Slowest).
+chunkSize: 8388608        # 8 MiB chunks, written to disk as each one fills (~2 s of data)
+compression: "Zstd"
+compressionLevel: "Fastest"
